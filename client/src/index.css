@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Merriweather', serif;
+
+  --radius: 0.5rem;
+}
+
+:root {
+  /* Deep Blue - Trust & Education */
+  --primary: 220 50% 25%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Soft Light Blue/Grey - Calm background */
+  --secondary: 220 20% 94%;
+  --secondary-foreground: 220 50% 25%;
+
+  /* Golden/Yellow - Attention & Announcements */
+  --accent: 45 90% 50%;
+  --accent-foreground: 220 50% 15%;
+
+  --background: 0 0% 98%;
+  /* Slightly off-white */
+  --foreground: 220 40% 10%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 40% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 40% 10%;
+
+  --muted: 220 10% 90%;
+  --muted-foreground: 220 10% 40%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 220 15% 90%;
+  --input: 220 15% 90%;
+  --ring: 220 50% 25%;
+
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  /* Sophisticated Slate palette — Linear/GitHub inspired */
+  --background: 222 47% 6%;
+  /* Deep slate-950 */
+  --foreground: 210 40% 96%;
+  /* Warm off-white */
+
+  --card: 222 47% 9%;
+  /* Subtle lift from bg */
+  --card-foreground: 210 40% 96%;
+
+  --popover: 222 47% 9%;
+  --popover-foreground: 210 40% 96%;
+
+  --primary: 217 91% 65%;
+  /* Bright blue accent */
+  --primary-foreground: 222 47% 6%;
+
+  --secondary: 215 28% 14%;
+  /* Muted card-like */
+  --secondary-foreground: 210 40% 96%;
+
+  --muted: 215 25% 15%;
+  /* Softer muted areas */
+  --muted-foreground: 215 20% 55%;
+  /* Better hierarchy */
+
+  --accent: 45 90% 55%;
+  --accent-foreground: 222 47% 6%;
+
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 210 40% 96%;
+
+  --border: 215 28% 18%;
+  /* Visible but subtle */
+  --input: 215 28% 16%;
+  --ring: 217 91% 60%;
+  /* Match primary for focus */
+
+  --chart-1: 220 70% 50%;
+  --chart-2: 160 60% 45%;
+  --chart-3: 30 80% 55%;
+  --chart-4: 280 65% 60%;
+  --chart-5: 340 75% 55%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-bold tracking-tight;
+  }
+
+  /* Light mode: deep blue headings | Dark mode: off-white */
+  :root h1,
+  :root h2,
+  :root h3,
+  :root h4,
+  :root h5,
+  :root h6 {
+    color: hsl(220 50% 25%);
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4,
+  .dark h5,
+  .dark h6 {
+    color: hsl(210 40% 93%);
+  }
+
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ── Global pointer cursor for all interactive elements ── */
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a,
+  [role="button"],
+  .clickable,
+  select,
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  /* ── Disabled state: not-allowed cursor + no interactions ── */
+  button:disabled,
+  button[aria-disabled="true"],
+  input:disabled,
+  input[aria-disabled="true"],
+  a[aria-disabled="true"],
+  [role="button"][aria-disabled="true"],
+  .clickable[aria-disabled="true"],
+  select:disabled,
+  select[aria-disabled="true"] {
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}

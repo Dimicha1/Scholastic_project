@@ -1,0 +1,51 @@
+erDiagram
+    USERS {
+        text id PK "UUID - Primary Key"
+        text name "User full name"
+        text email UK "Unique email"
+        text password_hash "Bcrypt hash"
+        text role "student | teacher | admin"
+        text class "Class: 8A, 12B, etc."
+        text avatar_url "Profile picture path"
+        text created_at "ISO date"
+    }
+
+    POSTS {
+        text id PK "UUID - Primary Key"
+        text title "Post title"
+        text content "Post content"
+        text author_id FK "References users.id"
+        text category "announcement | event | news | urgent | upcoming | general"
+        text tags "JSON array of strings"
+        text file_url "Uploaded file path"
+        text visibility_scope "global | teachers_only | class_only"
+        text target_class "Target class for class_only"
+        text valid_until "Expiration date ISO"
+        integer is_approved "Boolean: 0 or 1"
+        text event_date "Event date ISO"
+        text event_time "Event time string"
+        text event_place "Event location"
+        text created_at "ISO date"
+        text updated_at "ISO date"
+    }
+
+    COMMENTS {
+        text id PK "UUID - Primary Key"
+        text post_id FK "References posts.id - CASCADE"
+        text user_id FK "References users.id - CASCADE"
+        text content "Comment text"
+        text created_at "ISO date"
+    }
+
+    LIKES {
+        text id PK "UUID - Primary Key"
+        text post_id FK "References posts.id - CASCADE"
+        text user_id FK "References users.id - CASCADE"
+        text created_at "ISO date"
+    }
+
+    USERS ||--o{ POSTS : "creates"
+    USERS ||--o{ COMMENTS : "writes"
+    USERS ||--o{ LIKES : "gives"
+    POSTS ||--o{ COMMENTS : "has"
+    POSTS ||--o{ LIKES : "receives"

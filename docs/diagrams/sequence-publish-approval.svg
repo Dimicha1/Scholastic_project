@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="758" viewBox="0 0 900 758">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .er-box { fill: #ffffff; stroke: #6f7c6a; stroke-width: 1.4; }
+      .er-head { fill: #58c45e; stroke: #6f7c6a; stroke-width: 1.4; }
+      .uml-box { fill: #ffffff; stroke: #a690ee; stroke-width: 1.4; }
+      .uml-head { fill: #efe9ff; stroke: #a690ee; stroke-width: 1.4; }
+      .line { stroke: #8a8a8a; stroke-width: 1.4; fill: none; }
+      .thin { stroke: #8a8a8a; stroke-width: 1.1; fill: none; }
+      .uml-line { stroke: #a690ee; stroke-width: 1.4; fill: none; }
+      .text { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 15px; }
+      .small { fill: #6b6b6b; font-family: Arial, sans-serif; font-size: 13px; }
+      .title { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 19px; font-weight: 700; }
+      .caption { fill: #2d2d2d; font-family: Georgia, serif; font-size: 18px; font-style: italic; font-weight: 700; }
+      .head-text { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .actor-text { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      
+    </style>
+  </defs>
+  <rect class="bg" width="900" height="758"/>
+  <text class="title" x="450" y="34" text-anchor="middle">UML Sequence Diagram</text>
+  <g>
+    <rect class="uml-head" x="62" y="84" width="116" height="34" rx="3"/>
+    <text class="text" x="120" y="106" text-anchor="middle">Client</text>
+    <line class="thin" x1="120" y1="118" x2="120" y2="680" stroke-dasharray="6 5"/>
+  </g>
+  <g>
+    <rect class="uml-head" x="242" y="84" width="116" height="34" rx="3"/>
+    <text class="text" x="300" y="106" text-anchor="middle">Store</text>
+    <line class="thin" x1="300" y1="118" x2="300" y2="680" stroke-dasharray="6 5"/>
+  </g>
+  <g>
+    <rect class="uml-head" x="418" y="84" width="116" height="34" rx="3"/>
+    <text class="text" x="476" y="106" text-anchor="middle">API</text>
+    <line class="thin" x1="476" y1="118" x2="476" y2="680" stroke-dasharray="6 5"/>
+  </g>
+  <g>
+    <rect class="uml-head" x="592" y="84" width="116" height="34" rx="3"/>
+    <text class="text" x="650" y="106" text-anchor="middle">Auth</text>
+    <line class="thin" x1="650" y1="118" x2="650" y2="680" stroke-dasharray="6 5"/>
+  </g>
+  <g>
+    <rect class="uml-head" x="736" y="84" width="116" height="34" rx="3"/>
+    <text class="text" x="794" y="106" text-anchor="middle">DB</text>
+    <line class="thin" x1="794" y1="118" x2="794" y2="680" stroke-dasharray="6 5"/>
+  </g><text class="caption" x="96" y="136" text-anchor="start">Login flow</text>
+    <line class="line" x1="120" y1="176" x2="476" y2="176"/>
+    <polygon points="468,172 476,176 468,180" fill="#8a8a8a"/>
+    <text class="small" x="298" y="168" text-anchor="middle">POST /auth/login</text>
+    <line class="line" x1="476" y1="216" x2="794" y2="216"/>
+    <polygon points="786,212 794,216 786,220" fill="#8a8a8a"/>
+    <text class="small" x="635" y="208" text-anchor="middle">find user by email</text>
+    <line class="line" x1="794" y1="256" x2="476" y2="256"/>
+    <polygon points="484,252 476,256 484,260" fill="#8a8a8a"/>
+    <text class="small" x="635" y="248" text-anchor="middle">user record</text>
+    <line class="line" x1="476" y1="296" x2="650" y2="296"/>
+    <polygon points="642,292 650,296 642,300" fill="#8a8a8a"/>
+    <text class="small" x="563" y="288" text-anchor="middle">verify password</text>
+    <line class="line" x1="650" y1="336" x2="476" y2="336"/>
+    <polygon points="484,332 476,336 484,340" fill="#8a8a8a"/>
+    <text class="small" x="563" y="328" text-anchor="middle">valid</text>
+    <line class="line" x1="476" y1="376" x2="120" y2="376"/>
+    <polygon points="128,372 120,376 128,380" fill="#8a8a8a"/>
+    <text class="small" x="298" y="368" text-anchor="middle">JWT + user</text><text class="caption" x="96" y="446" text-anchor="start">Posts visibility flow</text>
+    <line class="line" x1="120" y1="486" x2="300" y2="486"/>
+    <polygon points="292,482 300,486 292,490" fill="#8a8a8a"/>
+    <text class="small" x="210" y="478" text-anchor="middle">fetchPosts(filters)</text>
+    <line class="line" x1="300" y1="526" x2="476" y2="526"/>
+    <polygon points="468,522 476,526 468,530" fill="#8a8a8a"/>
+    <text class="small" x="388" y="518" text-anchor="middle">GET /posts</text>
+    <line class="line" x1="476" y1="566" x2="650" y2="566"/>
+    <polygon points="642,562 650,566 642,570" fill="#8a8a8a"/>
+    <text class="small" x="563" y="558" text-anchor="middle">requireAuth</text>
+    <line class="line" x1="650" y1="606" x2="476" y2="606"/>
+    <polygon points="484,602 476,606 484,610" fill="#8a8a8a"/>
+    <text class="small" x="563" y="598" text-anchor="middle">role + class</text>
+    <line class="line" x1="476" y1="646" x2="794" y2="646"/>
+    <polygon points="786,642 794,646 786,650" fill="#8a8a8a"/>
+    <text class="small" x="635" y="638" text-anchor="middle">SELECT filtered posts</text>
+    <line class="line" x1="794" y1="686" x2="476" y2="686"/>
+    <polygon points="484,682 476,686 484,690" fill="#8a8a8a"/>
+    <text class="small" x="635" y="678" text-anchor="middle">posts list</text>
+</svg>

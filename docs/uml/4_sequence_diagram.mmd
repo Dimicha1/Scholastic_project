@@ -1,0 +1,68 @@
+sequenceDiagram
+    autonumber
+    participant Client as 🖥️ React Client
+    participant Store as 📦 Zustand Store
+    participant API as 🌐 Express API
+    participant Auth as 🔐 Auth Middleware
+    participant DB as 🗄️ SQLite DB
+
+    Note over Client, DB: === User Registration Flow ===
+    Client->>API: POST /api/auth/register {name, email, password, role, class}
+    API->>API: Validate with Zod schema
+    API->>DB: Check if email exists
+    DB-->>API: No existing user
+    API->>API: Hash password (bcrypt, 12 rounds)
+    API->>DB: INSERT INTO users
+    DB-->>API: New user record
+    API->>API: Generate JWT token
+    API-->>Client: 201 {user, token}
+    Client->>Store: setCurrentUser(user)
+    Client->>Client: Save token to localStorage
+
+    Note over Client, DB: === User Login Flow ===
+    Client->>API: POST /api/auth/login {email, password}
+    API->>DB: SELECT user WHERE email
+    DB-->>API: User record
+    API->>API: Compare password (bcrypt)
+    API->>API: Generate JWT token
+    API-->>Client: 200 {user, token}
+    Client->>Store: setCurrentUser(user)
+
+    Note over Client, DB: === Fetch Posts - Role-Based Visibility ===
+    Client->>Store: fetchPosts(filters)
+    Store->>API: GET /api/posts?category=...&search=...
+    API->>Auth: requireAuth middleware
+    Auth->>Auth: Verify JWT token
+    Auth-->>API: req.user = {userId, role, class}
+    API->>API: Build WHERE clause based on role
+    Note right of API: Student: isApproved=true, not expired, global OR own class
+    Note right of API: Teacher: global + teachers_only + own class
+    Note right of API: Admin: ALL posts (no filter)
+    API->>DB: SELECT posts JOIN users WHERE conditions
+    DB-->>API: Filtered posts
+    API->>DB: Count likes and comments per post
+    DB-->>API: Counts
+    API-->>Store: {posts: [...]}
+    Store-->>Client: Update UI with posts
+
+    Note over Client, DB: === Create Post Flow ===
+    Client->>Store: createPost(data)
+    Store->>API: POST /api/posts {title, content, category, visibility, file}
+    API->>Auth: requireAuth
+    Auth-->>API: Authorized
+    API->>API: Validate with Zod
+    API->>API: Auto-approve if admin/teacher
+    API->>DB: INSERT INTO posts
+    DB-->>API: New post
+    API-->>Store: {post}
+    Store-->>Client: Add post to list
+
+    Note over Client, DB: === Admin Approve Post ===
+    Client->>Store: approvePost(id, true)
+    Store->>API: PUT /api/posts/:id/approve {approved: true}
+    API->>Auth: requireAuth + requireAdmin
+    Auth-->>API: Admin confirmed
+    API->>DB: UPDATE posts SET is_approved=true
+    DB-->>API: Updated post
+    API-->>Store: {post}
+    Store-->>Client: Update post in list

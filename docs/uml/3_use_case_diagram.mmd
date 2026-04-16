@@ -1,0 +1,88 @@
+flowchart TB
+    subgraph Actors
+        Student["🎓 Student"]
+        Teacher["👨‍🏫 Teacher"]
+        Admin["🔑 Admin"]
+    end
+
+    subgraph Authentication["🔐 Authentication"]
+        UC1["Register Account"]
+        UC2["Login"]
+        UC3["View Profile"]
+        UC4["Edit Profile / Upload Avatar"]
+    end
+
+    subgraph PostManagement["📝 Post Management"]
+        UC5["View Posts - filtered by role"]
+        UC6["Create Post"]
+        UC7["Edit Own Post"]
+        UC8["Delete Post"]
+        UC9["Search & Filter Posts"]
+        UC10["Like / Unlike Post"]
+        UC11["Add Comment"]
+        UC12["Delete Own Comment"]
+    end
+
+    subgraph ClassManagement["🏫 Class Management"]
+        UC13["View Classes"]
+        UC14["View Class Feed"]
+        UC15["View Class Roster"]
+    end
+
+    subgraph AdminPanel["⚙️ Admin Panel"]
+        UC16["Approve / Reject Post"]
+        UC17["View All Users"]
+        UC18["Change User Role"]
+        UC19["Delete User"]
+        UC20["View Pending Posts"]
+    end
+
+    Student --> UC1
+    Student --> UC2
+    Student --> UC3
+    Student --> UC4
+    Student --> UC5
+    Student --> UC6
+    Student --> UC9
+    Student --> UC10
+    Student --> UC11
+    Student --> UC12
+    Student --> UC13
+    Student --> UC14
+
+    Teacher --> UC1
+    Teacher --> UC2
+    Teacher --> UC3
+    Teacher --> UC4
+    Teacher --> UC5
+    Teacher --> UC6
+    Teacher --> UC7
+    Teacher --> UC8
+    Teacher --> UC9
+    Teacher --> UC10
+    Teacher --> UC11
+    Teacher --> UC12
+    Teacher --> UC13
+    Teacher --> UC14
+    Teacher --> UC15
+
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
+    Admin --> UC4
+    Admin --> UC5
+    Admin --> UC6
+    Admin --> UC7
+    Admin --> UC8
+    Admin --> UC9
+    Admin --> UC10
+    Admin --> UC11
+    Admin --> UC12
+    Admin --> UC13
+    Admin --> UC14
+    Admin --> UC15
+    Admin --> UC16
+    Admin --> UC17
+    Admin --> UC18
+    Admin --> UC19
+    Admin --> UC20

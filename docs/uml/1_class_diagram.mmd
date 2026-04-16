@@ -1,0 +1,110 @@
+classDiagram
+    direction TB
+
+    class User {
+        +String id
+        +String name
+        +String email
+        +String passwordHash
+        +String role
+        +String class
+        +String avatarUrl
+        +String createdAt
+    }
+
+    class Post {
+        +String id
+        +String title
+        +String content
+        +String authorId
+        +String category
+        +String tags
+        +String fileUrl
+        +String visibilityScope
+        +String targetClass
+        +String validUntil
+        +Boolean isApproved
+        +String eventDate
+        +String eventTime
+        +String eventPlace
+        +String createdAt
+        +String updatedAt
+    }
+
+    class Comment {
+        +String id
+        +String postId
+        +String userId
+        +String content
+        +String createdAt
+    }
+
+    class Like {
+        +String id
+        +String postId
+        +String userId
+        +String createdAt
+    }
+
+    class AuthService {
+        +hashPassword(password) String
+        +comparePassword(password, hash) Boolean
+        +generateToken(user) String
+        +verifyToken(token) JwtPayload
+    }
+
+    class AuthMiddleware {
+        +requireAuth(req, res, next) void
+        +requireRole(roles) Middleware
+        +requireAdmin(req, res, next) void
+        +requireTeacherOrAdmin(req, res, next) void
+    }
+
+    class JwtPayload {
+        +String userId
+        +String email
+        +String role
+        +String class
+    }
+
+    class IStorage {
+        <<interface>>
+        +getUser(id) User
+        +getUserByEmail(email) User
+        +createUser(user) User
+    }
+
+    class SqliteStorage {
+        +getUser(id) User
+        +getUserByEmail(email) User
+        +createUser(user) User
+    }
+
+    class ZustandStore {
+        +User currentUser
+        +Post[] posts
+        +Boolean isLoadingPosts
+        +String searchQuery
+        +AdvancedFilters filters
+        +fetchPosts(filters) void
+        +createPost(data) Post
+        +updatePost(id, data) void
+        +deletePost(id) void
+        +approvePost(id, approved) void
+        +toggleLike(postId) void
+        +uploadAvatar(file) void
+        +updateProfile(data) void
+        +addComment(postId, content) Comment
+        +reset() void
+    }
+
+    User "1" --> "*" Post : creates
+    User "1" --> "*" Comment : writes
+    User "1" --> "*" Like : gives
+    Post "1" --> "*" Comment : has
+    Post "1" --> "*" Like : receives
+    SqliteStorage ..|> IStorage : implements
+    AuthService --> JwtPayload : creates
+    AuthMiddleware --> AuthService : uses
+    ZustandStore --> User : manages
+    ZustandStore --> Post : manages

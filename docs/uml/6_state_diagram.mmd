@@ -1,0 +1,67 @@
+stateDiagram-v2
+    direction TB
+
+    [*] --> Unauthenticated
+
+    state Unauthenticated {
+        [*] --> LoginPage
+        LoginPage --> RegisterPage: Click Register
+        RegisterPage --> LoginPage: Click Login
+    }
+
+    Unauthenticated --> Authenticated: Login / Register Success
+
+    state Authenticated {
+        [*] --> HomeFeed
+
+        state HomeFeed {
+            [*] --> LoadingPosts
+            LoadingPosts --> PostsLoaded: API Response
+            PostsLoaded --> FilteredPosts: Apply Filters
+            FilteredPosts --> PostsLoaded: Clear Filters
+        }
+
+        HomeFeed --> ViewPost: Click Post
+        ViewPost --> HomeFeed: Go Back
+
+        state ViewPost {
+            [*] --> PostDetail
+            PostDetail --> Commenting: Add Comment
+            Commenting --> PostDetail: Comment Saved
+            PostDetail --> Liked: Toggle Like
+            Liked --> PostDetail: Like Updated
+        }
+
+        HomeFeed --> CreatePost: Click New Post
+        CreatePost --> HomeFeed: Post Created
+
+        HomeFeed --> Profile: Navigate
+        Profile --> EditProfile: Edit Button
+        EditProfile --> Profile: Save Changes
+
+        HomeFeed --> Classes: Navigate
+        Classes --> ClassFeed: Select Class
+        ClassFeed --> Classes: Go Back
+
+        HomeFeed --> Events: Navigate
+        HomeFeed --> Dashboard: Navigate
+    }
+
+    state AdminFlow {
+        [*] --> PendingPosts
+        PendingPosts --> ReviewPost: Select Post
+        ReviewPost --> Approved: Approve
+        ReviewPost --> Rejected: Reject
+        Approved --> PendingPosts: Done
+        Rejected --> PendingPosts: Done
+
+        PendingPosts --> UserManagement: Switch Tab
+        UserManagement --> ChangeRole: Edit User
+        ChangeRole --> UserManagement: Role Updated
+        UserManagement --> DeleteUser: Delete
+        DeleteUser --> UserManagement: User Deleted
+    }
+
+    Authenticated --> AdminFlow: Admin navigates to /admin
+
+    Authenticated --> Unauthenticated: Logout

@@ -1,0 +1,69 @@
+flowchart TB
+    subgraph ClientLayer["🖥️ Client Layer - React + Vite"]
+        direction TB
+        subgraph Pages["Pages"]
+            HomePage["HomePage\n/"]
+            AuthPage["AuthPage\n/auth"]
+            DashboardPage["DashboardPage\n/dashboard"]
+            ProfilePage["ProfilePage\n/profile"]
+            EventsPage["EventsPage\n/events"]
+            ClassesPage["ClassesPage\n/classes"]
+            ClassFeedPage["ClassFeedPage\n/classes/:className"]
+            AdminPage["AdminPage\n/admin"]
+        end
+
+        subgraph Components["Components"]
+            Nav["Nav - Navigation Bar"]
+            PostCard["PostCard - Post Display"]
+            CreatePostDialog["CreatePostDialog"]
+            EditPostModal["EditPostModal"]
+            CommentSection["CommentSection"]
+            EditProfileDialog["EditProfileDialog"]
+            UserAvatar["UserAvatar"]
+            ThemeToggle["ThemeToggle"]
+            PasswordStrength["PasswordStrengthIndicator"]
+            ClassRoster["ClassRoster"]
+        end
+
+        subgraph StateAndHooks["State & Hooks"]
+            ZustandStore["Zustand Store\n(useStore)"]
+            UseDarkMode["useDarkMode Hook"]
+            UseToast["useToast Hook"]
+            QueryClient["TanStack Query\nClient"]
+        end
+    end
+
+    subgraph ServerLayer["⚙️ Server Layer - Express + Node.js"]
+        direction TB
+        subgraph Middleware["Middleware"]
+            AuthMW["Auth Middleware\n(JWT Verification)"]
+            RoleMW["Role Middleware\n(RBAC Check)"]
+            MulterMW["Multer\n(File Upload)"]
+            LoggerMW["Request Logger"]
+        end
+
+        subgraph Routes["API Routes"]
+            AuthRoutes["Auth Routes\nPOST /register\nPOST /login\nGET /me"]
+            PostRoutes["Post Routes\nGET /posts\nPOST /posts\nPUT /posts/:id\nDELETE /posts/:id"]
+            CommentRoutes["Comment Routes\nGET /posts/:id/comments\nPOST /posts/:id/comments\nDELETE /comments/:id"]
+            LikeRoutes["Like Routes\nPOST /posts/:id/like"]
+            AdminRoutes["Admin Routes\nGET /pending-posts\nGET /users\nPUT /users/:id/role\nDELETE /users/:id"]
+            UserRoutes["User Routes\nPOST /users/avatar\nPUT /users/profile"]
+            ClassRoutes["Class Routes\nGET /posts/counts-by-class\nGET /classes/:id/students"]
+        end
+    end
+
+    subgraph DataLayer["🗄️ Data Layer"]
+        direction LR
+        DrizzleORM["Drizzle ORM"]
+        SQLiteDB["SQLite Database\n(local.db)"]
+        FileStorage["File Storage\n(/uploads)"]
+    end
+
+    Pages --> Components
+    Components --> StateAndHooks
+    StateAndHooks -->|"HTTP API Calls"| Middleware
+    Middleware --> Routes
+    Routes --> DrizzleORM
+    DrizzleORM --> SQLiteDB
+    MulterMW --> FileStorage

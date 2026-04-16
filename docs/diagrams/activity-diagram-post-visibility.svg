@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="758" viewBox="0 0 900 758">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .er-box { fill: #ffffff; stroke: #6f7c6a; stroke-width: 1.4; }
+      .er-head { fill: #58c45e; stroke: #6f7c6a; stroke-width: 1.4; }
+      .uml-box { fill: #ffffff; stroke: #a690ee; stroke-width: 1.4; }
+      .uml-head { fill: #efe9ff; stroke: #a690ee; stroke-width: 1.4; }
+      .line { stroke: #8a8a8a; stroke-width: 1.4; fill: none; }
+      .thin { stroke: #8a8a8a; stroke-width: 1.1; fill: none; }
+      .uml-line { stroke: #a690ee; stroke-width: 1.4; fill: none; }
+      .text { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 15px; }
+      .small { fill: #6b6b6b; font-family: Arial, sans-serif; font-size: 13px; }
+      .title { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 19px; font-weight: 700; }
+      .caption { fill: #2d2d2d; font-family: Georgia, serif; font-size: 18px; font-style: italic; font-weight: 700; }
+      .head-text { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .actor-text { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      
+    </style>
+  </defs>
+  <rect class="bg" width="900" height="758"/>
+  <text class="title" x="450" y="34" text-anchor="middle">UML Activity Diagram</text><circle cx="144" cy="126" r="18" fill="#a690ee"/><g transform="translate(92,168)"><rect class="uml-box" width="130" height="68" rx="4"/><rect class="uml-head" width="130" height="34" rx="4"/><text class="head-text" x="65" y="22" text-anchor="middle">Start</text><text class="text" x="14" y="56">User opens</text><text class="text" x="14" y="80">posts feed</text></g><g transform="translate(298,168)"><rect class="uml-box" width="174" height="92" rx="4"/><rect class="uml-head" width="174" height="34" rx="4"/><text class="head-text" x="87" y="22" text-anchor="middle">Authenticate</text><text class="text" x="14" y="56">Read JWT token</text><text class="text" x="14" y="80">Extract role and class</text></g><g transform="translate(560,168)"><rect class="uml-box" width="174" height="92" rx="4"/><rect class="uml-head" width="174" height="34" rx="4"/><text class="head-text" x="87" y="22" text-anchor="middle">Apply Rules</text><text class="text" x="14" y="56">Approved only</text><text class="text" x="14" y="80">Class/global visibility</text></g><g transform="translate(318,346)"><rect class="uml-box" width="156" height="92" rx="4"/><rect class="uml-head" width="156" height="34" rx="4"/><text class="head-text" x="78" y="22" text-anchor="middle">Filter Data</text><text class="text" x="14" y="56">Build WHERE clause</text><text class="text" x="14" y="80">Remove expired posts</text></g><g transform="translate(566,346)"><rect class="uml-box" width="156" height="92" rx="4"/><rect class="uml-head" width="156" height="34" rx="4"/><text class="head-text" x="78" y="22" text-anchor="middle">Return Result</text><text class="text" x="14" y="56">Visible posts only</text><text class="text" x="14" y="80">Render in UI</text></g><polygon class="uml-box" points="148,346 208,386 148,426 88,386"/><text class="small" x="148" y="392" text-anchor="middle">Admin?</text><circle cx="648" cy="574" r="20" fill="#a690ee"/><circle cx="648" cy="574" r="11" fill="#ffffff"/><path class="uml-line" d="M144 144 L144 168"/><path class="uml-line" d="M222 202 L298 202"/><path class="uml-line" d="M472 214 L560 214"/><path class="uml-line" d="M648 260 L648 346"/><path class="uml-line" d="M560 392 L208 392"/><path class="uml-line" d="M148 346 L148 236"/><path class="uml-line" d="M148 426 L148 504 L648 504 L648 554"/><path class="uml-line" d="M208 386 L318 386"/><path class="uml-line" d="M474 392 L566 392"/><text class="small" x="176" y="332" text-anchor="start">no</text><text class="small" x="176" y="494" text-anchor="start">yes</text>
+</svg>

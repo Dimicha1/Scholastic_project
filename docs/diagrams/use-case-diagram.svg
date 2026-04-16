@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="758" viewBox="0 0 900 758">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .er-box { fill: #ffffff; stroke: #6f7c6a; stroke-width: 1.4; }
+      .er-head { fill: #58c45e; stroke: #6f7c6a; stroke-width: 1.4; }
+      .uml-box { fill: #ffffff; stroke: #a690ee; stroke-width: 1.4; }
+      .uml-head { fill: #efe9ff; stroke: #a690ee; stroke-width: 1.4; }
+      .line { stroke: #8a8a8a; stroke-width: 1.4; fill: none; }
+      .thin { stroke: #8a8a8a; stroke-width: 1.1; fill: none; }
+      .uml-line { stroke: #a690ee; stroke-width: 1.4; fill: none; }
+      .text { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 15px; }
+      .small { fill: #6b6b6b; font-family: Arial, sans-serif; font-size: 13px; }
+      .title { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 19px; font-weight: 700; }
+      .caption { fill: #2d2d2d; font-family: Georgia, serif; font-size: 18px; font-style: italic; font-weight: 700; }
+      .head-text { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .actor-text { fill: #2d2d2d; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      
+    </style>
+  </defs>
+  <rect class="bg" width="900" height="758"/>
+  <text class="title" x="450" y="34" text-anchor="middle">UML Use Case Diagram</text><rect class="uml-box" x="176" y="66" width="550" height="608"/>
+  <g transform="translate(62,170)">
+    <circle class="uml-box" cx="26" cy="18" r="14"/>
+    <line class="line" x1="26" y1="32" x2="26" y2="78"/>
+    <line class="line" x1="4" y1="48" x2="48" y2="48"/>
+    <line class="line" x1="26" y1="78" x2="8" y2="106"/>
+    <line class="line" x1="26" y1="78" x2="44" y2="106"/>
+    <text class="actor-text" x="26" y="128" text-anchor="middle">Student</text>
+  </g>
+  <g transform="translate(64,436)">
+    <circle class="uml-box" cx="26" cy="18" r="14"/>
+    <line class="line" x1="26" y1="32" x2="26" y2="78"/>
+    <line class="line" x1="4" y1="48" x2="48" y2="48"/>
+    <line class="line" x1="26" y1="78" x2="8" y2="106"/>
+    <line class="line" x1="26" y1="78" x2="44" y2="106"/>
+    <text class="actor-text" x="26" y="128" text-anchor="middle">Teacher</text>
+  </g>
+  <g transform="translate(770,292)">
+    <circle class="uml-box" cx="26" cy="18" r="14"/>
+    <line class="line" x1="26" y1="32" x2="26" y2="78"/>
+    <line class="line" x1="4" y1="48" x2="48" y2="48"/>
+    <line class="line" x1="26" y1="78" x2="8" y2="106"/>
+    <line class="line" x1="26" y1="78" x2="44" y2="106"/>
+    <text class="actor-text" x="26" y="128" text-anchor="middle">Admin</text>
+  </g>
+  <g>
+    <ellipse class="uml-box" cx="330" cy="146" rx="96" ry="28"/>
+    <text class="text" x="330" y="151" text-anchor="middle">Register</text>
+  </g>
+  <g>
+    <ellipse class="uml-box" cx="556" cy="146" rx="96" ry="28"/>
+    <text class="text" x="556" y="151" text-anchor="middle">Login</text>
+  </g>
+  <g>
+    <ellipse class="uml-box" cx="330" cy="248" rx="118" ry="28"/>
+    <text class="text" x="330" y="253" text-anchor="middle">View Posts</text>
+  </g>
+  <g>
+    <ellipse class="uml-box" cx="556" cy="248" rx="118" ry="28"/>
+    <text class="text" x="556" y="253" text-anchor="middle">Search &amp; Filter</text>
+  </g>
+  <g>
+    <ellipse class="uml-box" cx="330" cy="350" rx="124" ry="28"/>
+    <text class="text" x="330" y="355" text-anchor="middle">Create Post</text>
+  </g>
+  <g>
+    <ellipse class="uml-box" cx="556" cy="350" rx="126" ry="28"/>
+    <text class="text" x="556" y="355" text-anchor="middle">Comment &amp; Like</text>
+  </g>
+  <g>
+    <ellipse class="uml-box" cx="330" cy="466" rx="112" ry="28"/>
+    <text class="text" x="330" y="471" text-anchor="middle">View Class Feed</text>
+  </g>
+  <g>
+    <ellipse class="uml-box" cx="556" cy="466" rx="120" ry="28"/>
+    <text class="text" x="556" y="471" text-anchor="middle">Edit Profile</text>
+  </g>
+  <g>
+    <ellipse class="uml-box" cx="450" cy="576" rx="142" ry="30"/>
+    <text class="text" x="450" y="581" text-anchor="middle">Approve Posts / Manage Users</text>
+  </g><line class="line" x1="114" y1="208" x2="246" y2="146"/><line class="line" x1="114" y1="216" x2="246" y2="248"/><line class="line" x1="114" y1="224" x2="238" y2="350"/><line class="line" x1="114" y1="232" x2="246" y2="466"/><line class="line" x1="114" y1="240" x2="444" y2="576"/><line class="line" x1="114" y1="476" x2="246" y2="248"/><line class="line" x1="114" y1="484" x2="238" y2="350"/><line class="line" x1="114" y1="492" x2="430" y2="350"/><line class="line" x1="114" y1="500" x2="246" y2="466"/><line class="line" x1="114" y1="508" x2="444" y2="576"/><line class="line" x1="770" y1="346" x2="592" y2="576"/><line class="line" x1="770" y1="338" x2="648" y2="466"/><line class="line" x1="770" y1="330" x2="648" y2="350"/><line class="line" x1="770" y1="322" x2="648" y2="248"/><line class="line" x1="770" y1="314" x2="648" y2="146"/>
+</svg>
